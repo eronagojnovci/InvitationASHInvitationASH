@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fbf6ef;
+  --cream-deep: #f3e8db;
+  --blush: #ebd4c8;
+  --blush-soft: #f5e1d4;
+  --rose: #d4a59a;
+  --rose-gold: #8e5f4e;
+  --mauve: #563a42;
+  --mauve-deep: #4a3338;
+  --mauve-text: #3f2f34;
+  --ink: #3a2a30;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--mauve-text);
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 20% 0%, #f5e1d4 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 30%, #ead2c4 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 80%, #ecd6c8 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 100%, #e6c8b9 0%, transparent 50%),
+    linear-gradient(180deg, #fbf6ef 0%, #f7ece1 60%, #efdcce 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: "Italiana", "Cormorant Garamond", serif;
+  letter-spacing: 0.01em;
+}
+
+.font-script {
+  font-family: "Pinyon Script", "Italiana", cursive;
+}
+
+.font-eyebrow {
+  font-family: "Cinzel", "Italiana", serif;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+.font-serif-italic {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+::selection {
+  background: rgba(184, 134, 113, 0.35);
+  color: var(--ink);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+
+@keyframes drift-down {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translate3d(8vw, 110vh, 0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.75; }
+}
+
+.float-slow { animation: float-slow 7s ease-in-out infinite; }
+.shimmer { animation: shimmer 4s ease-in-out infinite; }
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.divider-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--rose-gold);
+  opacity: 0.85;
+}
+
+.divider-flourish::before,
+.divider-flourish::after {
+  content: "";
+  flex: 1;
+  max-width: 90px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(184, 134, 113, 0.55),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
